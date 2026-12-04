@@ -1,24 +1,20 @@
-# Library_management_system
+Library Management System using SQL Project
+Project Overview
 Project Title: Library Management System
-
+Level: Intermediate
+Database: library_db
 
 This project demonstrates the implementation of a Library Management System using SQL. It includes creating and managing tables, performing CRUD operations, and executing advanced SQL queries. The goal is to showcase skills in database design, manipulation, and querying.
-
-Library_project
-
 Objectives
 Set up the Library Management System Database: Create and populate the database with tables for branches, employees, members, books, issued status, and return status.
 CRUD Operations: Perform Create, Read, Update, and Delete operations on the data.
 CTAS (Create Table As Select): Utilize CTAS to create new tables based on query results.
 Advanced SQL Queries: Develop complex queries to analyze and retrieve specific data.
-Project Structure
-1. Database Setup
-ERD
-
 Database Creation: Created a database named library_db.
 Table Creation: Created tables for branches, employees, members, books, issued status, and return status. Each table includes relevant columns and relationships.
 CREATE DATABASE library_db;
 
+DROP TABLE IF EXISTS branch;
 CREATE TABLE branch
 (
             branch_id VARCHAR(10) PRIMARY KEY,
@@ -29,6 +25,7 @@ CREATE TABLE branch
 
 
 -- Create table "Employee"
+DROP TABLE IF EXISTS employees;
 CREATE TABLE employees
 (
             emp_id VARCHAR(10) PRIMARY KEY,
@@ -41,6 +38,7 @@ CREATE TABLE employees
 
 
 -- Create table "Members"
+DROP TABLE IF EXISTS members;
 CREATE TABLE members
 (
             member_id VARCHAR(10) PRIMARY KEY,
@@ -52,6 +50,7 @@ CREATE TABLE members
 
 
 -- Create table "Books"
+DROP TABLE IF EXISTS books;
 CREATE TABLE books
 (
             isbn VARCHAR(50) PRIMARY KEY,
@@ -66,6 +65,7 @@ CREATE TABLE books
 
 
 -- Create table "IssueStatus"
+DROP TABLE IF EXISTS issued_status;
 CREATE TABLE issued_status
 (
             issued_id VARCHAR(10) PRIMARY KEY,
@@ -82,8 +82,10 @@ CREATE TABLE issued_status
 
 
 -- Create table "ReturnStatus"
+DROP TABLE IF EXISTS return_status;
 CREATE TABLE return_status
 (
+
             return_id VARCHAR(10) PRIMARY KEY,
             issued_id VARCHAR(30),
             return_book_name VARCHAR(80),
@@ -102,7 +104,6 @@ INSERT INTO books(isbn, book_title, category, rental_price, status, author, publ
 VALUES('978-1-60129-456-2', 'To Kill a Mockingbird', 'Classic', 6.00, 'yes', 'Harper Lee', 'J.B. Lippincott & Co.');
 SELECT * FROM books;
 Task 2: Update an Existing Member's Address
-
 UPDATE members
 SET member_address = '125 Oak St'
 WHERE member_id = 'C103';
@@ -381,6 +382,4 @@ Summary Reports: Aggregated data on high-demand books and employee performance.
 Conclusion
 This project demonstrates the application of SQL skills in creating and managing a library management system. It includes database setup, data manipulation, and advanced querying, providing a solid foundation for data management and analysis.
 
-
-Thank you for your interest in this project!
 
